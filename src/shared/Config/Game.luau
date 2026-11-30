@@ -19,6 +19,21 @@ Game.MESSAGES = {
 	HUD_COINS = "%s koin",
 	HUD_LEVEL = "Level %d",
 	HUD_LOADING = "...",
+	STOCK_ORDERED = "Pesanan %s sedang dikirim.", -- %s = nama produk
+	STOCK_CLAIMED = "+%d %s masuk gudang.",
+	STOCK_UNLOCKED = "%s sekarang bisa dipesan.",
+}
+
+-- Pesan untuk permintaan yang ditolak. Alasan tanpa pesan (permintaan tidak wajar) diabaikan diam-diam.
+Game.STOCK_ERRORS = {
+	PRODUCT_LOCKED = "Produk ini belum dibuka.",
+	ALREADY_UNLOCKED = "Produk ini sudah dibuka.",
+	SHOP_LEVEL_TOO_LOW = "Level tokomu belum cukup.",
+	NOT_ENOUGH_COINS = "Koin tidak cukup.",
+	NO_TRUCK = "Semua truk sedang dipakai.",
+	OVER_CAPACITY = "Gudang tidak cukup untuk pesanan sebanyak itu.",
+	NO_DELIVERY = "Kiriman itu tidak ada.",
+	NOT_ARRIVED = "Truk belum tiba.",
 }
 
 -- Jaringan (GDD Bagian 9).

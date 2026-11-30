@@ -239,6 +239,7 @@ myshops-roblox/
         ├── Logic/               (fungsi murni, bisa dites)
         │   ├── DataPath.luau    (ubah data lewat jalur DataSync)
         │   ├── PlotLayout.luau  (posisi plot & petak)
+        │   ├── StockRules.luau  (aturan pesan, terima, buka produk)
         │   ├── XpCurve.luau
         │   ├── DropRoll.luau
         │   ├── OfflineSim.luau
@@ -423,6 +424,7 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
   4. Truk tampil berjalan di jalan (visual client) dengan timer di atasnya.
   5. Saat tiba, truk **menunggu diterima** (tombol "Terima" / ProximityPrompt). Ini mekanik asli yang mendorong pemain kembali.
   6. Setelah diterima, stok bertambah dan truk kosong lagi.
+- Memesan dan membuka produk hanya untuk toko yang sedang terpasang di jalan. Kiriman yang sudah dibayar tetap bisa diterima walaupun tokonya kemudian dicopot. Aturannya ada di `shared/Logic/StockRules`.
 - Kiriman yang tiba saat pemain offline tetap menunggu sampai pemain masuk dan menerimanya.
 - Meteran stok di HUD menampilkan jumlah stok dan **perkiraan jam habis** berdasarkan laju penjualan saat ini (seperti game asli).
 - Panel toko dibuka lewat ProximityPrompt **"Kelola Toko"** di bangunan, dan truk yang sudah tiba punya ProximityPrompt **"Terima"**. Hanya pemilik yang bisa memakai.
