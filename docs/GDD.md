@@ -240,6 +240,7 @@ myshops-roblox/
         │   ├── DataPath.luau    (ubah data lewat jalur DataSync)
         │   ├── PlotLayout.luau  (posisi plot & petak)
         │   ├── StockRules.luau  (aturan pesan, terima, buka produk)
+        │   ├── TruckPath.luau   (posisi truk di jalan)
         │   ├── XpCurve.luau
         │   ├── DropRoll.luau
         │   ├── OfflineSim.luau
@@ -421,7 +422,7 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
   1. Pemain membuka panel toko, lalu memilih produk dan jumlah batch.
   2. Server cek: produk terbuka, koin cukup, ada truk kosong, stok + pesanan ≤ kapasitas.
   3. Koin dipotong. `Delivery` ditambahkan dengan `arriveAt = now + deliverySeconds`.
-  4. Truk tampil berjalan di jalan (visual client) dengan timer di atasnya.
+  4. Truk tampil berjalan di jalan (visual client) dengan timer di atasnya. Pada v1 hanya pemilik yang melihat truknya. Truk masuk dari ujung kanan plot lalu parkir di depan tokonya (`shared/Logic/TruckPath`, model `ReplicatedStorage/Assets/Vehicles/Truck`).
   5. Saat tiba, truk **menunggu diterima** (tombol "Terima" / ProximityPrompt). Ini mekanik asli yang mendorong pemain kembali.
   6. Setelah diterima, stok bertambah dan truk kosong lagi.
 - Memesan dan membuka produk hanya untuk toko yang sedang terpasang di jalan. Kiriman yang sudah dibayar tetap bisa diterima walaupun tokonya kemudian dicopot. Aturannya ada di `shared/Logic/StockRules`.

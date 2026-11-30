@@ -28,6 +28,8 @@ Game.MESSAGES = {
 	BUTTON_CLOSE = "X",
 	BUTTON_CLAIM = "Terima",
 	PROMPT_MANAGE = "Kelola Toko",
+	TRUCK_NAME = "Truk Pengiriman",
+	TRUCK_ARRIVED = "Truk tiba!",
 	SHOP_TITLE = "%s · Level %d", -- nama toko, level
 	SHOP_RATING = "%s %d · Beauty %d", -- bintang, rating, beauty
 	SHOP_TRUCKS = "Truk dipakai: %d/%d",
@@ -124,6 +126,7 @@ Game.MAP = {
 	ROW_GAP = 40, -- jarak antara baris 2 dan 3
 	COLUMN_GAP = 48, -- tempat Papan Pasar
 	DECOR_GRID = 2, -- GDD 8.14
+	SURFACE_Y = 0.2, -- tinggi permukaan petak dan jalan
 	SPAWN_DISTANCE = 8, -- jarak titik muncul dari tepi depan plot
 	SPAWN_LIFT = 4, -- tinggi saat memindahkan karakter yang sudah ada
 }
@@ -131,6 +134,14 @@ Game.MAP = {
 -- Interaksi dengan bangunan toko (GDD 8.3).
 Game.SHOP = {
 	PROMPT_TAG = "ShopPrompt",
+	PROMPT_DISTANCE = 12,
+}
+
+-- Truk pengiriman, hanya tampilan di client (GDD 8.3).
+Game.TRUCK = {
+	LANE_OFFSET = 6, -- jarak jalur truk dari tepi depan plot
+	ENTRY_MARGIN = 6, -- truk muncul sejauh ini di luar ujung kanan plot
+	PARK_SPACING = 10, -- jarak antartruk yang menuju toko yang sama
 	PROMPT_DISTANCE = 12,
 }
 
