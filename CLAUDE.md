@@ -48,4 +48,4 @@ Game tycoon/simulasi toko multiplayer di Roblox, terinspirasi *My Shops* (Facebo
 
 ## Milestone saat ini
 <!-- Perbarui baris ini setiap pindah milestone -->
-M0 — Setup lingkungan (lihat GDD Bagian 13).
+M1 — Fondasi (lihat GDD Bagian 13).

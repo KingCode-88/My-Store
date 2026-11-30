@@ -1,0 +1,145 @@
+--!strict
+-- Konstanta global: batas, timer, cooldown. Sumber angka: docs/GDD.md.
+
+local Game = {}
+
+Game.DATA = {
+	VERSION = 1,
+	STORE_NAME = "PlayerData",
+	STUDIO_STORE_NAME = "PlayerData_Studio", -- GDD 5.3
+	KEY_PREFIX = "Player_",
+}
+
+-- Nilai awal pemain baru (GDD Bagian 7).
+Game.NEW_PLAYER = {
+	COINS = 500,
+	XP = 0,
+	LEVEL = 1,
+	UNLOCKED_SLOTS = 1,
+	SHOP_TYPE = "bakery",
+	SHOP_LEVEL = 1,
+	PRODUCT_ID = "bread_white",
+	CUSTOMER_ID = "bakery_c1",
+	CUSTOMER_LEVEL = 1,
+	TRUCKS = 1,
+	TUTORIAL_STEP = 0,
+	MUSIC = true,
+	SFX = true,
+}
+
+-- Ukuran & susunan map dalam stud (GDD 8.1).
+Game.MAP = {
+	MAX_PLAYERS = 8,
+	PLOT_COUNT = 8,
+	PLOT_COLUMNS = 2,
+	PLOT_ROWS = 4,
+	SLOTS_PER_PLOT = 6,
+	SLOT_SIZE = 24,
+	SLOT_GAP = 4,
+	BUILDING_DEPTH = 16,
+	DECOR_DEPTH = 8,
+	STREET_WIDTH = 40, -- jalan di antara plot yang berhadapan
+	ROW_GAP = 40, -- jarak antara baris 2 dan 3
+	COLUMN_GAP = 48, -- tempat Papan Pasar
+	DECOR_GRID = 2, -- GDD 8.14
+}
+
+-- Penjualan otomatis & offline (GDD 8.4).
+Game.SALES = {
+	BASE_SALES_PER_HOUR = 60,
+	LEVEL_BONUS = 0.1,
+	ONLINE_TICK_SECONDS = 10,
+	OFFLINE_CAP_HOURS = 8,
+	OFFLINE_MULTIPLIER = 0.6,
+	MAX_DECOR_NPCS_PER_SHOP = 3,
+	HEART_MIN_SECONDS = 20,
+	HEART_MAX_SECONDS = 40,
+}
+
+-- Rekomendasi & level pelanggan (GDD 8.5).
+Game.CUSTOMERS = {
+	MAX_LEVEL = 4,
+	-- Indeks = level sekarang, nilai = rekomendasi untuk naik satu level.
+	RECOMMENDATIONS_TO_NEXT = { 5, 15, 40 },
+}
+
+-- Rating & popularitas (GDD 8.6).
+Game.RATING = {
+	RECENT_VISITS = 50,
+	HAPPINESS = {
+		FAST_SERVE = 100,
+		NORMAL_SERVE = 85,
+		AUTO_SALE = 75,
+		OUT_OF_STOCK = 20,
+		LOST_PATIENCE = 10,
+	},
+	POPULARITY_BASE = 0.5,
+	POPULARITY_RATING_DIVISOR = 100,
+	POPULARITY_BEAUTY_DIVISOR = 400,
+	POPULARITY_BEAUTY_CAP = 0.5,
+	POPULARITY_MIN = 0.5,
+	POPULARITY_MAX = 2,
+}
+
+-- Mode layani manual (GDD 8.7).
+Game.SERVE = {
+	MANUAL_MULTIPLIER = 2,
+	SPAWN_MIN_SECONDS = 4, -- dibagi popularitas
+	SPAWN_MAX_SECONDS = 7,
+	QUEUE_MAX = 4,
+	PATIENCE_SECONDS = 20,
+	TIP_MAX_FRACTION = 0.5,
+	COMBO_STEP = 0.05,
+	COMBO_MAX = 10,
+	AFK_TIMEOUT_SECONDS = 60,
+	EXIT_DISTANCE = 25,
+	GIVE_DISTANCE = 12,
+}
+
+Game.RUSH = {
+	MIN_SERVE_SECONDS = 180,
+	CHANCE_PER_MINUTE = 0.3,
+	COOLDOWN_SECONDS = 480,
+	DURATION_SECONDS = 60,
+	SPAWN_MIN_SECONDS = 1.5,
+	SPAWN_MAX_SECONDS = 2.5,
+	QUEUE_MAX = 6,
+	REWARD_MULTIPLIER = 1.25,
+}
+
+-- Pelanggan VIP (GDD 8.8).
+Game.VIP = {
+	BASE_CHANCE = 0.02,
+	CHANCE_PER_BEAUTY_STEP = 0.005,
+	BEAUTY_STEP = 20,
+	MAX_CHANCE = 0.05,
+	MAX_ACTIVE = 1,
+	COOLDOWN_SECONDS = 180,
+	MIN_ITEMS = 2,
+	MAX_ITEMS = 3,
+	PATIENCE_SECONDS = 35,
+	COIN_MULTIPLIER = 5,
+	XP_MULTIPLIER = 3,
+}
+
+-- Trading (GDD 8.12).
+Game.TRADE = {
+	MIN_LEVEL = 5,
+	MIN_PLAYTIME_SECONDS = 3600,
+	MAX_ITEM_TYPES = 8,
+	READY_LOCK_SECONDS = 3,
+	REQUEST_COOLDOWN_SECONDS = 10,
+	HISTORY_MAX = 50,
+}
+
+-- Papan Pasar (GDD 8.13).
+Game.MARKET = {
+	MAX_LISTINGS_PER_PLAYER = 3,
+}
+
+-- Misi (GDD 8.15).
+Game.MISSIONS = {
+	DAILY_COUNT = 3,
+}
+
+return Game

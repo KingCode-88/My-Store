@@ -159,6 +159,7 @@ Pesan barang (truk) ─► Tunggu & terima kiriman ─► Toko berjualan
 ### 5.3 Penyimpanan data
 - Gunakan **ProfileStore** (modul dari loleris, penerus ProfileService) untuk **session locking**. Ini penting supaya tidak ada duplikasi item saat trading atau saat pemain pindah server.
 - Satu profil per pemain, kunci: `Player_<UserId>`.
+- Nama penyimpanan dipisah: `PlayerData_Studio` saat `RunService:IsStudio()`, `PlayerData` di game yang sudah rilis, supaya data uji tidak tercampur dengan data asli.
 - Kolom `version` + fungsi migrasi di `DataService` untuk setiap perubahan skema.
 - Jangan pernah menyimpan Instance di data, hanya tabel/angka/string.
 
@@ -342,17 +343,25 @@ export type PlayerData = {
 - Satu server menampung **maks 8 pemain**, dengan **8 plot** di map. Setiap plot adalah sebuah jalan dengan **6 petak** bangunan berjajar.
 - Saat pemain bergabung: `PlotService` memberi plot kosong, lalu membangun toko sesuai `street.slots`. Saat pemain keluar: plot dibersihkan dan dilepas.
 - Pemain lain bisa berjalan ke jalan pemain lain (fitur kunjungan alami).
+- **Ukuran & susunan map** (nilai awal, disimpan di `Config/Game.luau`):
+  - Satu petak 24×24 stud: bangunan 24×16 di belakang, area dekorasi 24×8 di depan.
+  - Enam petak berjajar dengan jarak 4 stud, jadi lebar satu plot 164 stud.
+  - Plot disusun 2 kolom × 4 baris. Baris 1–2 saling berhadapan, begitu juga baris 3–4.
+  - Lebar jalan di antara plot yang berhadapan 40 stud, jarak antara baris 2 dan 3 juga 40 stud, jarak antarkolom 48 stud (tempat Papan Pasar). Total sekitar 376×216 stud.
+  - Saat masuk atau muncul kembali, karakter ditempatkan di depan plot miliknya.
 - **Petak terbuka:**
 
-| Petak | Level pemain | Biaya koin |
-|---|---|---|
-| 1 | 1 | – |
-| 2 | 5 | 1.000 |
-| 3 | 7 | 5.000 |
-| 4 | 12 | 20.000 |
-| 5 | 16 | 60.000 |
-| 6 | 20 | 150.000 |
+| Petak | Level pemain | Biaya koin | Level minimal toko di petak sebelumnya |
+|---|---|---|---|
+| 1 | 1 | – | – |
+| 2 | 5 | 1.000 | 2 |
+| 3 | 7 | 5.000 | 3 |
+| 4 | 12 | 20.000 | 4 |
+| 5 | 16 | 60.000 | 5 |
+| 6 | 20 | 150.000 | 6 |
 
+- **Petak dibuka berurutan.** Membuka petak N mensyaratkan level pemain, koin, **dan** toko yang terpasang di petak N−1 sudah mencapai level minimal di tabel. Server menolak permintaan yang melompati urutan. Dengan begitu tidak ada petak kosong di tengah jalan.
+- Petak yang sudah terbuka **tetap terbuka**, walaupun toko di petak sebelumnya kemudian diganti dengan toko berlevel lebih rendah.
 - **Ganti toko di petak:** progres toko lama **tetap tersimpan** (di `shops`), tapi toko yang tidak terpasang tidak berjualan dan tidak menjatuhkan material. Ganti toko kena **cooldown 24 jam per petak** dan biaya 10% dari biaya petak. Tujuannya supaya pemain memilih spesialisasi (lihat 8.9), bukan sering gonta-ganti.
 
 ### 8.2 Toko

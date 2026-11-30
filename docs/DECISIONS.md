@@ -13,3 +13,8 @@ Entri awal disalin dari GDD Bagian 17.
 | 2026-11-29 | M0: service dan controller memakai fungsi `Init()` dan `Start()` (dipanggil dengan titik, keduanya opsional), dimuat berurutan menurut nama. |
 | 2026-11-29 | M0: akhir baris file teks diseragamkan menjadi LF (`.gitattributes` dan `stylua.toml`). |
 | 2026-11-29 | M0: ProfileStore diambil dari `MadStudioRoblox/ProfileStore` commit `45c9847` (lisensi Apache-2.0), disimpan di `Packages/` tanpa diubah. |
+| 2026-11-30 | Petak dibuka berurutan: petak N mensyaratkan toko di petak N−1 minimal level 2/3/4/5/6 (untuk petak 2–6), selain level pemain dan koin. Petak yang sudah terbuka tetap terbuka. Angka bersifat sementara, ditinjau saat M5. `street.slots` tetap memakai kunci angka (GDD Bagian 7). |
+| 2026-11-30 | M1: Config hanya diisi dengan angka yang sudah ada di GDD. Angka yang belum ada (pengali belanja pelanggan, level buka dekorasi, hadiah misi, data toko lain) ditentukan saat milestone yang membutuhkannya. |
+| 2026-11-30 | Ukuran map: petak 24×24 stud berjarak 4, plot disusun 2 kolom × 4 baris berhadapan berpasangan, karakter muncul di depan plotnya (rincian di GDD 8.1). |
+| 2026-11-30 | Data uji dipisah: Studio memakai penyimpanan `PlayerData_Studio`, game rilis memakai `PlayerData` (GDD 5.3). |
+| 2026-11-30 | M1 tahap 1: `Format.number` memotong (tidak membulatkan) angka singkat, misalnya 1999 → "1.9K". `Format.time` membulatkan detik ke atas. `Signal` buatan sendiri memakai metode camelCase (`connect`, `once`, `fire`, `disconnectAll`). |
