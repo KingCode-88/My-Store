@@ -16,6 +16,9 @@ Game.MESSAGES = {
 	DATA_SESSION_ENDED = "Data kamu dipakai di server lain. Silakan masuk lagi.",
 	PLOT_EMPTY = "Plot kosong",
 	PLOT_OWNER = "Jalan milik %s", -- %s = nama tampilan pemain
+	HUD_COINS = "%s koin",
+	HUD_LEVEL = "Level %d",
+	HUD_LOADING = "...",
 }
 
 -- Jaringan (GDD Bagian 9).
