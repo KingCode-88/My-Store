@@ -442,6 +442,8 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
 - Pecahan penjualan yang belum genap disimpan di `salesCarry`.
 - **Stok habis hanya menurunkan rating saat online.** Saat offline, penjualan yang gagal tidak dicatat di `recentHappiness`.
 - XP dari penjualan sudah dikumpulkan sejak M2; naik level dikerjakan di M5.
+- `SalesService` juga menyelesaikan penjualan sampai detik itu saat pemain keluar, dan **sebelum** stok atau produk berubah (menerima kiriman, membuka produk), supaya perubahan tidak berlaku surut. Toko yang tidak terpasang tidak berjualan, dan waktunya tetap dimajukan.
+- Statistik harian memakai tanggal UTC. Penjualan offline dihitung pada hari saat data dimuat. Hasil offline dikirim lewat `Notify` (`kind = "offline"`) jika ada yang terjual.
 - Pelanggan NPC dekoratif berjalan di jalan saat mode otomatis (visual client saja, maks 3 per toko). Sesekali (setiap 20–40 detik) satu NPC menampilkan **hati** yang bisa diklik pemilik untuk +1 rekomendasi (mekanik asli).
 
 ### 8.5 Pelanggan, Hati & Pohon Unlock

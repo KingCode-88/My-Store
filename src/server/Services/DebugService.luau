@@ -3,12 +3,14 @@
 -- Dipakai dari Command Bar (sisi server) saat playtest:
 --   game.ServerStorage.DebugCommand:Invoke("coins", 1000)
 --   print(game.ServerStorage.DebugCommand:Invoke("info"))
+--   print(game.ServerStorage.DebugCommand:Invoke("away", 10)) -- seolah pergi 10 menit
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local DataService = require(script.Parent.DataService)
+local SalesService = require(script.Parent.SalesService)
 
 local DebugService = {}
 
@@ -40,9 +42,27 @@ local function addCoins(amount: any): string
 	return describe()
 end
 
+-- Menjalankan penjualan offline seolah semua pemain pergi selama sekian menit.
+local function away(minutes: any): string
+	if type(minutes) ~= "number" or not (minutes > 0) or minutes == math.huge then
+		return "Jumlah menit harus angka lebih dari 0"
+	end
+
+	local lines: { string } = {}
+	for _, player in Players:GetPlayers() do
+		local summary = SalesService.debugAway(player, math.floor(minutes * 60))
+		if summary then
+			table.insert(lines, `{player.Name}: terjual {summary.sold}, +{summary.coins} koin`)
+		end
+	end
+	return table.concat(lines, "\n")
+end
+
 local function run(command: any, argument: any): string
 	if command == "coins" then
 		return addCoins(argument)
+	elseif command == "away" then
+		return away(argument)
 	elseif command == "info" then
 		return describe()
 	end

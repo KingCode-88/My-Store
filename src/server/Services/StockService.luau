@@ -9,6 +9,7 @@ local Products = require(ReplicatedStorage.Shared.Config.Products)
 local StockRules = require(ReplicatedStorage.Shared.Logic.StockRules)
 local DataService = require(script.Parent.DataService)
 local NetService = require(script.Parent.NetService)
+local SalesService = require(script.Parent.SalesService)
 
 local StockService = {}
 
@@ -58,6 +59,9 @@ local function claim(player: Player, payload: { [any]: any })
 		return
 	end
 
+	-- Selesaikan penjualan dulu: stok baru tidak boleh terjual untuk waktu yang sudah lewat.
+	SalesService.flush(player)
+
 	local shop = data.shops[shopType]
 	local productId = delivery.productId
 	local deliveries = table.clone(shop.deliveries)
@@ -83,6 +87,9 @@ local function unlock(player: Player, payload: { [any]: any })
 		reject(player, reason)
 		return
 	end
+
+	-- Permintaan lama tidak boleh dibagi ke produk yang baru dibuka.
+	SalesService.flush(player)
 
 	DataService.setValue(player, { "coins" }, data.coins - cost)
 	DataService.setValue(player, { "shops", shopType, "unlockedProducts", productId }, true)

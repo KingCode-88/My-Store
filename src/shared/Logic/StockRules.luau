@@ -33,15 +33,6 @@ local function isPositiveInteger(value: any): boolean
 	return type(value) == "number" and value >= 1 and value % 1 == 0
 end
 
-local function isInstalled(data: Types.PlayerData, shopType: string): boolean
-	for slot = 1, data.street.unlockedSlots do
-		if data.street.slots[slot] == shopType then
-			return true
-		end
-	end
-	return false
-end
-
 -- Produk milik jenis toko itu, atau nil.
 local function getProduct(shopType: string, productId: any): Products.ProductDefinition?
 	if type(productId) ~= "string" then
@@ -49,6 +40,16 @@ local function getProduct(shopType: string, productId: any): Products.ProductDef
 	end
 	local product = Products.LIST[productId]
 	return if product and product.shopType == shopType then product else nil
+end
+
+-- true jika toko terpasang di salah satu petak yang terbuka.
+function StockRules.isInstalled(data: Types.PlayerData, shopType: string): boolean
+	for slot = 1, data.street.unlockedSlots do
+		if data.street.slots[slot] == shopType then
+			return true
+		end
+	end
+	return false
 end
 
 -- Kapasitas stok per produk.
@@ -72,7 +73,7 @@ function StockRules.checkOrder(data: Types.PlayerData, shopType: any, productId:
 		return nil, "BAD_REQUEST"
 	end
 	local shop = data.shops[shopType]
-	if shop == nil or not isInstalled(data, shopType) then
+	if shop == nil or not StockRules.isInstalled(data, shopType) then
 		return nil, "SHOP_UNAVAILABLE"
 	end
 	local product = getProduct(shopType, productId)
@@ -130,7 +131,7 @@ function StockRules.checkUnlock(data: Types.PlayerData, shopType: any, productId
 		return nil, "BAD_REQUEST"
 	end
 	local shop = data.shops[shopType]
-	if shop == nil or not isInstalled(data, shopType) then
+	if shop == nil or not StockRules.isInstalled(data, shopType) then
 		return nil, "SHOP_UNAVAILABLE"
 	end
 	local product = getProduct(shopType, productId)

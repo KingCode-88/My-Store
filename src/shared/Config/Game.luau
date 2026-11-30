@@ -22,6 +22,7 @@ Game.MESSAGES = {
 	STOCK_ORDERED = "Pesanan %s sedang dikirim.", -- %s = nama produk
 	STOCK_CLAIMED = "+%d %s masuk gudang.",
 	STOCK_UNLOCKED = "%s sekarang bisa dipesan.",
+	OFFLINE_SUMMARY = "Selama kamu pergi: terjual %d barang, +%d koin",
 }
 
 -- Pesan untuk permintaan yang ditolak. Alasan tanpa pesan (permintaan tidak wajar) diabaikan diam-diam.
