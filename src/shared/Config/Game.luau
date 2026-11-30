@@ -14,6 +14,8 @@ Game.DATA = {
 Game.MESSAGES = {
 	DATA_LOAD_FAILED = "Data kamu gagal dimuat. Silakan masuk lagi.",
 	DATA_SESSION_ENDED = "Data kamu dipakai di server lain. Silakan masuk lagi.",
+	PLOT_EMPTY = "Plot kosong",
+	PLOT_OWNER = "Jalan milik %s", -- %s = nama tampilan pemain
 }
 
 -- Jaringan (GDD Bagian 9).
@@ -81,6 +83,8 @@ Game.MAP = {
 	ROW_GAP = 40, -- jarak antara baris 2 dan 3
 	COLUMN_GAP = 48, -- tempat Papan Pasar
 	DECOR_GRID = 2, -- GDD 8.14
+	SPAWN_DISTANCE = 8, -- jarak titik muncul dari tepi depan plot
+	SPAWN_LIFT = 4, -- tinggi saat memindahkan karakter yang sudah ada
 }
 
 -- Penjualan otomatis & offline (GDD 8.4).

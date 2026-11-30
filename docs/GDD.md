@@ -185,6 +185,7 @@ myshops-roblox/
 │   └── DECISIONS.md            ← log keputusan (lihat Bagian 17)
 ├── Packages/                   ← library pihak ketiga (ProfileStore, dll.)
 ├── tests/                      ← skrip uji, dijalankan lewat MCP execute_luau
+├── tools/                      ← skrip pembangun map/model di Studio
 └── src/
     ├── server/
     │   ├── Main.server.luau
@@ -237,6 +238,7 @@ myshops-roblox/
         │   └── Progression.luau
         ├── Logic/               (fungsi murni, bisa dites)
         │   ├── DataPath.luau    (ubah data lewat jalur DataSync)
+        │   ├── PlotLayout.luau  (posisi plot & petak)
         │   ├── XpCurve.luau
         │   ├── DropRoll.luau
         │   ├── OfflineSim.luau
@@ -349,7 +351,8 @@ export type PlayerData = {
   - Enam petak berjajar dengan jarak 4 stud, jadi lebar satu plot 164 stud.
   - Plot disusun 2 kolom × 4 baris. Baris 1–2 saling berhadapan, begitu juga baris 3–4.
   - Lebar jalan di antara plot yang berhadapan 40 stud, jarak antara baris 2 dan 3 juga 40 stud, jarak antarkolom 48 stud (tempat Papan Pasar). Total sekitar 376×216 stud.
-  - Saat masuk atau muncul kembali, karakter ditempatkan di depan plot miliknya.
+  - Saat masuk atau muncul kembali, karakter ditempatkan di depan plot miliknya (titik muncul 8 stud dari tepi depan plot, lewat `RespawnLocation`).
+- **Struktur map di Workspace** (dibangun dengan `tools/BuildPlaceholderMap.luau`): `Map/Plots/Plot1..8`, masing-masing berisi `Slot1..6` (`BuildingPad`, `DecorPad`), `SpawnPoint`, dan `Sign` (papan nama pemilik). Plot 1–4 di kolom kiri (atas ke bawah), 5–8 di kolom kanan. Petak 1 berada di kiri orang yang menghadap bangunan.
 - **Petak terbuka:**
 
 | Petak | Level pemain | Biaya koin | Level minimal toko di petak sebelumnya |
