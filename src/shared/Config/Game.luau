@@ -10,6 +10,12 @@ Game.DATA = {
 	KEY_PREFIX = "Player_",
 }
 
+-- Pesan untuk pemain.
+Game.MESSAGES = {
+	DATA_LOAD_FAILED = "Data kamu gagal dimuat. Silakan masuk lagi.",
+	DATA_SESSION_ENDED = "Data kamu dipakai di server lain. Silakan masuk lagi.",
+}
+
 -- Jaringan (GDD Bagian 9).
 Game.NET = {
 	VIOLATION_LOG_EVERY = 10, -- catat setiap sekian pelanggaran per pemain per remote

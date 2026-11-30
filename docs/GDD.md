@@ -236,6 +236,7 @@ myshops-roblox/
         │   ├── Missions.luau
         │   └── Progression.luau
         ├── Logic/               (fungsi murni, bisa dites)
+        │   ├── DataPath.luau    (ubah data lewat jalur DataSync)
         │   ├── XpCurve.luau
         │   ├── DropRoll.luau
         │   ├── OfflineSim.luau
@@ -651,7 +652,7 @@ Semua didefinisikan di `src/shared/Net/Remotes.luau`. C→S = client ke server, 
 
 | Nama | Tipe | Arah | Payload | Rate limit |
 |---|---|---|---|---|
-| `DataSync` | Event | S→C | `{ path: {string}, value: any }` atau snapshot penuh saat join | – |
+| `DataSync` | Event | S→C | `{ path: {string}, value: any }`; `path` kosong = snapshot penuh (dikirim saat join). Tabel berkunci angka dikirim utuh | – |
 | `Notify` | Event | S→C | `{ kind, text, icon? }` | – |
 | `GetSnapshot` | Function | C→S | – → PlayerData (untuk client) | 1/5 dtk |
 | `OrderStock` | Event | C→S | `{ shopType, productId, batches }` | 5/dtk |
