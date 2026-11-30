@@ -10,6 +10,39 @@ Game.DATA = {
 	KEY_PREFIX = "Player_",
 }
 
+-- Jaringan (GDD Bagian 9).
+Game.NET = {
+	VIOLATION_LOG_EVERY = 10, -- catat setiap sekian pelanggaran per pemain per remote
+}
+
+-- Batas per pemain per remote: maxCalls aksi setiap windowSeconds. Wajib untuk semua remote C->S.
+Game.RATE_LIMITS = {
+	GetSnapshot = { maxCalls = 1, windowSeconds = 5 },
+	OrderStock = { maxCalls = 5, windowSeconds = 1 },
+	ClaimDelivery = { maxCalls = 5, windowSeconds = 1 },
+	UnlockProduct = { maxCalls = 2, windowSeconds = 1 },
+	ClickHeart = { maxCalls = 5, windowSeconds = 1 },
+	ServeStart = { maxCalls = 1, windowSeconds = 1 },
+	ServeStop = { maxCalls = 1, windowSeconds = 1 },
+	ServePick = { maxCalls = 5, windowSeconds = 1 },
+	ServeGive = { maxCalls = 3, windowSeconds = 1 },
+	Craft = { maxCalls = 2, windowSeconds = 1 },
+	UpgradeShop = { maxCalls = 1, windowSeconds = 1 },
+	BuildShop = { maxCalls = 1, windowSeconds = 1 },
+	ReplaceShop = { maxCalls = 1, windowSeconds = 1 },
+	UnlockSlot = { maxCalls = 1, windowSeconds = 1 },
+	BuyDecoration = { maxCalls = 2, windowSeconds = 1 },
+	PlaceDecoration = { maxCalls = 4, windowSeconds = 1 },
+	RemoveDecoration = { maxCalls = 4, windowSeconds = 1 },
+	TradeRequest = { maxCalls = 1, windowSeconds = 1 },
+	TradeRespond = { maxCalls = 1, windowSeconds = 1 },
+	TradeAction = { maxCalls = 5, windowSeconds = 1 },
+	MarketPost = { maxCalls = 1, windowSeconds = 1 },
+	MarketRemove = { maxCalls = 1, windowSeconds = 1 },
+	ClaimMission = { maxCalls = 2, windowSeconds = 1 },
+	TutorialAdvance = { maxCalls = 2, windowSeconds = 1 },
+}
+
 -- Nilai awal pemain baru (GDD Bagian 7).
 Game.NEW_PLAYER = {
 	COINS = 500,

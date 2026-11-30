@@ -18,3 +18,4 @@ Entri awal disalin dari GDD Bagian 17.
 | 2026-11-30 | Ukuran map: petak 24×24 stud berjarak 4, plot disusun 2 kolom × 4 baris berhadapan berpasangan, karakter muncul di depan plotnya (rincian di GDD 8.1). |
 | 2026-11-30 | Data uji dipisah: Studio memakai penyimpanan `PlayerData_Studio`, game rilis memakai `PlayerData` (GDD 5.3). |
 | 2026-11-30 | M1 tahap 1: `Format.number` memotong (tidak membulatkan) angka singkat, misalnya 1999 → "1.9K". `Format.time` membulatkan detik ke atas. `Signal` buatan sendiri memakai metode camelCase (`connect`, `once`, `fire`, `disconnectAll`). |
+| 2026-11-30 | M1 tahap 2: batas kecepatan remote disimpan di `Config/Game.RATE_LIMITS` (berlaku per remote). Remote C→S menerima paling banyak satu payload berupa tabel. Pelanggaran dicatat ke output setiap 10 kali per pemain per remote, tanpa kick (telemetry di M12). |
