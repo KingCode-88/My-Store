@@ -1,5 +1,6 @@
 --!strict
--- HUD: koin dan level (GDD Bagian 10). Elemen lain ditambahkan di milestone berikutnya.
+-- HUD: koin, level, dan meteran stok (GDD Bagian 10). Elemen lain ditambahkan di milestone berikutnya.
+-- Meteran stok berada di bawah baris atas karena baris atas HP tidak cukup lebar.
 -- Layar mendatar: di baris atas Roblox, di sebelah tombol bawaan, supaya tidak tertutup jendela chat.
 -- Layar tegak: baris atas terlalu sempit, jadi turun ke bawahnya dan rata kanan.
 
@@ -15,6 +16,7 @@ export type Hud = {
 	gui: ScreenGui,
 	update: (data: Types.PlayerData) -> (),
 	setPortrait: (portrait: boolean) -> (),
+	setStock: (text: string?) -> (), -- nil menyembunyikan meteran
 }
 
 local Hud = {}
@@ -51,13 +53,38 @@ function Hud.new(parent: Instance): Hud
 
 	gui.Parent = parent
 
+	local stockGui = Instance.new("ScreenGui")
+	stockGui.Name = "HudStock"
+	stockGui.ResetOnSpawn = false
+	stockGui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
+	stockGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	local stock = StatPill.new(stockGui, { name = "Stock", icon = "S", iconColor = Theme.COLORS.stock, order = 1 })
+	stock.frame.Visible = false
+	stockGui.Parent = parent
+
+	local function placeStock(portrait: boolean)
+		-- Tegak: di bawah baris koin, rata kanan. Mendatar: tengah atas.
+		local anchorX = if portrait then 1 else 0.5
+		local offsetX = if portrait then -Theme.PADDING else 0
+		local offsetY = if portrait then Theme.PILL_HEIGHT + Theme.PADDING * 3 else Theme.PADDING
+		stock.frame.AnchorPoint = Vector2.new(anchorX, 0)
+		stock.frame.Position = UDim2.new(anchorX, offsetX, 0, offsetY)
+	end
+	placeStock(false)
+
 	return {
 		gui = gui,
+		setStock = function(text: string?)
+			stock.frame.Visible = text ~= nil
+			stock.setText(text or "")
+		end,
 		update = function(data: Types.PlayerData)
 			coins.setText(string.format(Game.MESSAGES.HUD_COINS, Format.number(data.coins)))
 			level.setText(string.format(Game.MESSAGES.HUD_LEVEL, data.level))
 		end,
 		setPortrait = function(portrait: boolean)
+			placeStock(portrait)
 			if portrait then
 				gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
 				bar.Size = UDim2.new(1, 0, 0, Theme.PILL_HEIGHT + Theme.PADDING * 2)

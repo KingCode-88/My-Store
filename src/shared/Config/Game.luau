@@ -23,6 +23,28 @@ Game.MESSAGES = {
 	STOCK_CLAIMED = "+%d %s masuk gudang.",
 	STOCK_UNLOCKED = "%s sekarang bisa dipesan.",
 	OFFLINE_SUMMARY = "Selama kamu pergi: terjual %d barang, +%d koin",
+	OFFLINE_TITLE = "Selamat datang kembali!",
+	BUTTON_OK = "Oke",
+	BUTTON_CLOSE = "X",
+	BUTTON_CLAIM = "Terima",
+	PROMPT_MANAGE = "Kelola Toko",
+	SHOP_TITLE = "%s · Level %d", -- nama toko, level
+	SHOP_RATING = "%s %d · Beauty %d", -- bintang, rating, beauty
+	SHOP_TRUCKS = "Truk dipakai: %d/%d",
+	SHOP_DELIVERY_WAITING = "%d %s · tiba %s",
+	SHOP_DELIVERY_READY = "%d %s sudah tiba!",
+	SHOP_STOCK = "Stok %d/%d · harga jual %d koin",
+	SHOP_PENDING = " · +%d di jalan",
+	SHOP_ORDER = "Pesan %d (%d koin)",
+	SHOP_UNLOCK = "Buka (%d koin)",
+	SHOP_NEED_LEVEL = "Butuh toko level %d",
+	SHOP_NO_DEMAND = "Belum ada pelanggan yang menginginkan ini.",
+	HUD_STOCK = "Stok %d · habis ±%s", -- jumlah, perkiraan lama
+	HUD_STOCK_IDLE = "Stok %d",
+	HUD_STOCK_EMPTY = "Stok habis!",
+	DURATION_UNDER_MINUTE = "<1 mnt",
+	DURATION_MINUTES = "%d mnt",
+	DURATION_HOURS = "%d jam %d mnt",
 }
 
 -- Pesan untuk permintaan yang ditolak. Alasan tanpa pesan (permintaan tidak wajar) diabaikan diam-diam.
@@ -106,6 +128,12 @@ Game.MAP = {
 	SPAWN_LIFT = 4, -- tinggi saat memindahkan karakter yang sudah ada
 }
 
+-- Interaksi dengan bangunan toko (GDD 8.3).
+Game.SHOP = {
+	PROMPT_TAG = "ShopPrompt",
+	PROMPT_DISTANCE = 12,
+}
+
 -- Penjualan otomatis & offline (GDD 8.4).
 Game.SALES = {
 	BASE_SALES_PER_HOUR = 60,
@@ -129,6 +157,8 @@ Game.CUSTOMERS = {
 Game.RATING = {
 	RECENT_VISITS = 50,
 	EMPTY_RATING = 75, -- toko yang belum punya kunjungan
+	MAX_RATING = 100,
+	STAR_COUNT = 5,
 	HAPPINESS = {
 		FAST_SERVE = 100,
 		NORMAL_SERVE = 85,

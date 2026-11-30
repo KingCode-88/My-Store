@@ -20,6 +20,12 @@ function Rating.getRating(recentHappiness: { number }): number
 	return total / #recentHappiness
 end
 
+-- Rating sebagai 1..5 bintang (dibulatkan ke bintang terdekat).
+function Rating.getStars(rating: number): number
+	local perStar = RATING.MAX_RATING / RATING.STAR_COUNT
+	return math.clamp(math.round(rating / perStar), 1, RATING.STAR_COUNT)
+end
+
 function Rating.getPopularity(rating: number, beauty: number): number
 	local popularity = RATING.POPULARITY_BASE
 		+ rating / RATING.POPULARITY_RATING_DIVISOR

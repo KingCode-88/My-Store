@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 
 local DataController = require(script.Parent.DataController)
 local Hud = require(script.Parent.Parent.UI.Screens.Hud)
+local ShopViewModel = require(script.Parent.Parent.UI.ShopViewModel)
 
 local HudController = {}
 
@@ -21,7 +22,11 @@ function HudController.Start()
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateLayout)
 		updateLayout()
 
-		DataController.observe(hud.update)
+		DataController.observe(function(data)
+			hud.update(data)
+			local shopType = ShopViewModel.getMeterShop(data)
+			hud.setStock(if shopType then ShopViewModel.getStockMeter(data, shopType) else nil)
+		end)
 	end)
 end
 

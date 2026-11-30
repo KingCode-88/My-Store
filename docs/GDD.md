@@ -710,6 +710,8 @@ Pelanggaran rate limit berulang: abaikan permintaan dan catat ke telemetry. Jang
 | **Telepon** | Misi, Berita Kota, Statistik, Pengaturan. |
 | **Pop-up** | Hasil offline, naik level, pelanggan baru terbuka, drop material (animasi sesuai kelangkaan). |
 
+Meteran stok HUD berada di bawah baris atas Roblox (mendatar: tengah; tegak: kanan, di bawah koin).
+
 **Panduan:** semua tombol minimal 44×44 px untuk mobile, gunakan `UIScale` + `UIAspectRatioConstraint`, dan uji di emulator ponsel Studio. Warna kelangkaan konsisten di seluruh UI.
 
 ---
