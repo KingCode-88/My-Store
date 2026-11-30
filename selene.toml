@@ -1,0 +1,6 @@
+# Pengaturan linter Selene (mencari kesalahan di kode).
+# "roblox" membuat Selene mengenal hal-hal khas Roblox seperti game dan Instance.
+std = "roblox"
+
+# Kode pihak ketiga tidak ikut diperiksa.
+exclude = ["Packages/**"]

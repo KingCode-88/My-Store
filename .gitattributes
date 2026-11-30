@@ -1,0 +1,6 @@
+# Akhir baris selalu LF supaya cocok dengan stylua.toml di Windows.
+* text=auto eol=lf
+
+# File Roblox adalah file biner.
+*.rbxl binary
+*.rbxm binary

@@ -1,0 +1,7 @@
+# File kunci sementara Roblox Studio
+*.rbxl.lock
+*.rbxlx.lock
+
+# File bantu yang dibuat otomatis oleh alat
+sourcemap.json
+roblox.yml
