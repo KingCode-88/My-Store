@@ -302,6 +302,7 @@ export type ShopState = {
 	deliveries: { Delivery },             -- maks = jumlah truk
 	trucks: number,                       -- jumlah truk (upgrade)
 	lastSimTime: number,                  -- untuk simulasi offline
+	salesCarry: number,                   -- sisa pecahan penjualan (0..1), sejak data versi 2
 	decorations: { { decoId: string, x: number, z: number, rot: number } },
 	customers: { [string]: { unlocked: boolean, level: number, recommendations: number } },
 	recentHappiness: { number },          -- buffer bergulir untuk rating (maks 50)
@@ -424,6 +425,8 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
   6. Setelah diterima, stok bertambah dan truk kosong lagi.
 - Kiriman yang tiba saat pemain offline tetap menunggu sampai pemain masuk dan menerimanya.
 - Meteran stok di HUD menampilkan jumlah stok dan **perkiraan jam habis** berdasarkan laju penjualan saat ini (seperti game asli).
+- Panel toko dibuka lewat ProximityPrompt **"Kelola Toko"** di bangunan, dan truk yang sudah tiba punya ProximityPrompt **"Terima"**. Hanya pemilik yang bisa memakai.
+- Produk boleh dibuka walaupun belum ada pelanggan yang menginginkannya; panel menampilkan peringatan "Belum ada pelanggan yang menginginkan ini".
 
 ### 8.4 Penjualan Otomatis & Offline
 - Berlaku saat toko **tidak** dalam mode manual.
@@ -433,6 +436,10 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
 - **Tick online:** setiap 10 detik, `SalesService` menjalankan simulasi untuk interval tersebut.
 - **Offline:** saat profil dimuat, jalankan `OfflineSim(shopState, lastSimTime, now)` dengan batas **`OFFLINE_CAP_HOURS = 8`** dan **pengali offline 0,6** (supaya bermain online tetap lebih menguntungkan). Tampilkan pop-up "Selama kamu pergi: terjual X barang, +Y koin".
 - `OfflineSim` adalah fungsi murni di `shared/Logic`. Input: state, waktu mulai, waktu akhir, config. Output: stok baru, koin, XP, jumlah terjual per produk. **Tidak** menghasilkan drop material.
+- Tick online memakai fungsi yang sama dengan pengali 1 dan tanpa batas waktu. Laju dihitung sekali dari rating di awal interval; tiap penjualan memilih produk secara acak sesuai bobot (angka acak diberikan dari luar supaya bisa diuji). Produk yang belum dibuka tidak dihitung.
+- Pecahan penjualan yang belum genap disimpan di `salesCarry`.
+- **Stok habis hanya menurunkan rating saat online.** Saat offline, penjualan yang gagal tidak dicatat di `recentHappiness`.
+- XP dari penjualan sudah dikumpulkan sejak M2; naik level dikerjakan di M5.
 - Pelanggan NPC dekoratif berjalan di jalan saat mode otomatis (visual client saja, maks 3 per toko). Sesekali (setiap 20–40 detik) satu NPC menampilkan **hati** yang bisa diklik pemilik untuk +1 rekomendasi (mekanik asli).
 
 ### 8.5 Pelanggan, Hati & Pohon Unlock
@@ -456,7 +463,7 @@ Ada 9 jenis toko, lebih banyak dari 6 petak, jadi setiap jalan pemain berbeda.
 | 3 | `bakery_c7` | Bangsawan (elit, Beauty 120) | Brioche Kerajaan | c6 lv3 |
 
 ### 8.6 Rating, Popularitas & Beauty
-- **Rating toko** = rata-rata `recentHappiness` (50 kunjungan terakhir), skala 0–100. Ditampilkan sebagai 1–5 bintang.
+- **Rating toko** = rata-rata `recentHappiness` (50 kunjungan terakhir), skala 0–100. Ditampilkan sebagai 1–5 bintang. Toko yang belum punya kunjungan memakai rating **75**.
 - Kebahagiaan per kunjungan: layanan manual cepat 100, layanan manual biasa 85, penjualan otomatis 75, produk habis 20, pelanggan kehilangan kesabaran 10.
 - **Beauty toko** = jumlah nilai Beauty dekorasi yang terpasang di area toko itu.
 - **Popularitas** = `0.5 + (rating / 100) + min(beauty / 400, 0.5)`, rentang 0,5–2,0. Mempengaruhi laju penjualan otomatis dan kecepatan munculnya pelanggan manual.

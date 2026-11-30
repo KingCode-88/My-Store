@@ -37,6 +37,7 @@ export type ShopState = {
 	deliveries: { Delivery }, -- maksimal sebanyak jumlah truk
 	trucks: number,
 	lastSimTime: number, -- untuk simulasi offline
+	salesCarry: number, -- sisa pecahan penjualan (0..1)
 	decorations: { PlacedDecoration },
 	customers: { [string]: CustomerState },
 	recentHappiness: { number }, -- buffer bergulir untuk rating

@@ -4,7 +4,7 @@
 local Game = {}
 
 Game.DATA = {
-	VERSION = 1,
+	VERSION = 2,
 	STORE_NAME = "PlayerData",
 	STUDIO_STORE_NAME = "PlayerData_Studio", -- GDD 5.3
 	KEY_PREFIX = "Player_",
@@ -112,6 +112,7 @@ Game.CUSTOMERS = {
 -- Rating & popularitas (GDD 8.6).
 Game.RATING = {
 	RECENT_VISITS = 50,
+	EMPTY_RATING = 75, -- toko yang belum punya kunjungan
 	HAPPINESS = {
 		FAST_SERVE = 100,
 		NORMAL_SERVE = 85,

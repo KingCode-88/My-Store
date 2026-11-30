@@ -48,4 +48,4 @@ Game tycoon/simulasi toko multiplayer di Roblox, terinspirasi *My Shops* (Facebo
 
 ## Milestone saat ini
 <!-- Perbarui baris ini setiap pindah milestone -->
-M1 — Fondasi (lihat GDD Bagian 13).
+M2 — Toko Roti, Stok & Truk (lihat GDD Bagian 13).

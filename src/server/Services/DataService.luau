@@ -22,7 +22,14 @@ DataService.profileLoaded = Signal.new()
 -- (player) saat pemain keluar, selagi datanya masih bisa dibaca dan diubah.
 DataService.profileReleasing = Signal.new()
 
-local MIGRATIONS: Migrations = {}
+local MIGRATIONS: Migrations = {
+	-- 1 -> 2: setiap toko menyimpan sisa pecahan penjualan.
+	[1] = function(data: any)
+		for _, shop in data.shops do
+			shop.salesCarry = shop.salesCarry or 0
+		end
+	end,
+}
 
 local store: any = nil
 local profiles: { [Player]: any } = {}
@@ -61,6 +68,7 @@ function DataService.createDefaultData(): Types.PlayerData
 				deliveries = {},
 				trucks = start.TRUCKS,
 				lastSimTime = 0, -- diisi waktu server saat pertama dimuat
+				salesCarry = 0,
 				decorations = {},
 				customers = {
 					[start.CUSTOMER_ID] = { unlocked = true, level = start.CUSTOMER_LEVEL, recommendations = 0 },
